@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Информационный сайт о комиксах: история, развитие и влияние на культуру.">
+  <title>Комиксы — мир историй в картинках</title>
+  <style>
+    :root {
+      --ink: #20202a;
+      --muted: #656575;
+      --paper: #fffdf8;
+      --accent: #bd2638;
+      --accent-dark: #851b2a;
+      --line: #e8e3dc;
+      --soft: #f5f0e9;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #f2eee8;
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.75;
+    }
+    .page {
+      width: min(100% - 32px, 1020px);
+      margin: 28px auto;
+      background: var(--paper);
+      box-shadow: 0 12px 45px rgba(35, 25, 20, .09);
+      min-height: 100vh;
+    }
+    header {
+      padding: 54px 7% 42px;
+      color: white;
+      text-align: center;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,.13) 0 2px, transparent 3px),
+        radial-gradient(circle at 80% 65%, rgba(255,255,255,.12) 0 2px, transparent 3px),
+        linear-gradient(125deg, #252536, #3c2331 58%, #8c2435);
+      background-size: 24px 24px, 31px 31px, auto;
+    }
+    .eyebrow {
+      margin: 0 0 8px;
+      font: 700 11px/1.4 Arial, sans-serif;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: #f1c7c9;
+    }
+    h1 {
+      margin: 0;
+      font: 700 clamp(38px, 7vw, 66px)/1.08 Arial, sans-serif;
+      letter-spacing: -.045em;
+    }
+    .subtitle {
+      max-width: 610px;
+      margin: 17px auto 0;
+      color: #f2e7e5;
+      font: 16px/1.6 Arial, sans-serif;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 30px;
+      padding: 15px 20px;
+      background: rgba(255,253,248,.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+    nav a {
+      color: var(--ink);
+      text-decoration: none;
+      font: 700 13px Arial, sans-serif;
+      transition: color .2s;
+    }
+    nav a:hover, nav a:focus { color: var(--accent); }
+    main { padding: 10px 7% 58px; }
+    section {
+      padding: 42px 0 38px;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 70px;
+    }
+    section:last-child { border-bottom: 0; }
+    h2 {
+      margin: 0 0 19px;
+      font: 700 clamp(25px, 4vw, 34px)/1.2 Arial, sans-serif;
+      letter-spacing: -.03em;
+    }
+    h2::after {
+      content: "";
+      display: block;
+      width: 52px;
+      height: 4px;
+      margin-top: 13px;
+      background: var(--accent);
+    }
+    p { margin: 0 0 16px; font-size: 17px; }
+    .lead { font-size: 19px; color: #393945; }
+    .art {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      margin: 25px 0;
+      border: 7px solid #252536;
+      outline: 1px solid #252536;
+      background: #f3cf55;
+      color: #252536;
+      text-align: center;
+    }
+    .art::before, .art::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .art::before {
+      opacity: .18;
+      background-image: radial-gradient(#252536 1px, transparent 1.5px);
+      background-size: 9px 9px;
+    }
+    .art::after {
+      border: 2px solid rgba(37,37,54,.25);
+      inset: 12px;
+    }
+    .art-content { position: relative; z-index: 1; padding: 25px; }
+    .art strong {
+      display: block;
+      font: 900 clamp(28px, 6vw, 56px)/1 Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: -.05em;
+      text-shadow: 3px 3px 0 #fff;
+    }
+    .art span {
+      display: block;
+      margin-top: 12px;
+      font: 700 12px Arial, sans-serif;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .art.history { background: #d7d0c4; }
+    .art.history strong { color: #7d2634; }
+    .art.culture { background: #8db9bd; }
+    .art.culture strong { color: #172f42; }
+    .caption {
+      margin-top: -17px;
+      margin-bottom: 22px;
+      color: var(--muted);
+      font: italic 12px Arial, sans-serif;
+      text-align: center;
+    }
+    .note {
+      margin: 24px 0;
+      padding: 18px 22px;
+      border-left: 4px solid var(--accent);
+      background: var(--soft);
+      font-size: 16px;
+    }
+    .note b { color: var(--accent-dark); }
+    footer {
+      padding: 24px 7%;
+      color: #d9d5d5;
+      background: #252536;
+      text-align: center;
+      font: 12px/1.7 Arial, sans-serif;
+    }
+    footer a { color: #f2c5c8; }
+    @media (max-width: 600px) {
+      .page { width: 100%; margin: 0; }
+      header { padding: 42px 6% 34px; }
+      nav { gap: 10px 18px; padding: 13px 10px; }
+      nav a { font-size: 12px; }
+      main { padding: 0 6% 35px; }
+      section { padding: 34px 0 29px; }
+      p { font-size: 16px; }
+      .art { min-height: 170px; border-width: 5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <p class="eyebrow">Истории · искусство · культура</p>
+      <h1>КОМИКСЫ</h1>
+      <p class="subtitle">Мир, в котором рисунки рассказывают истории, а каждая страница становится отдельной вселенной.</p>
+    </header>
+
+    <nav aria-label="Основная навигация">
+      <a href="#about">Комиксы</a>
+      <a href="#history">История создания</a>
+      <a href="#culture">Комиксы и культура</a>
+    </nav>
+
+    <main>
+      <section id="about">
+        <h2>Комиксы</h2>
+        <p class="lead">Комикс — это способ рассказывать истории с помощью последовательности изображений, обычно сопровождаемых текстом. Он объединяет литературу и изобразительное искусство: сюжет развивается через рисунки, реплики персонажей и подписи автора.</p>
+        <p>Комиксы бывают самыми разными: юмористическими, приключенческими, фантастическими, историческими и документальными. Одни рассказывают короткие истории в нескольких кадрах, другие представляют собой большие графические романы с продуманным миром и сложными героями.</p>
+        <p>Важная особенность комикса — взаимодействие изображения и текста. Рисунок показывает место действия, настроение и движения персонажей, а диалоги и авторские подписи помогают раскрыть сюжет. При этом читатель сам соединяет отдельные кадры в единую историю.</p>
+        <div class="art">
+          <div class="art-content">
+            <strong>Pow! Бум! История!</strong>
+            <span>Искусство рассказывать рисунками</span>
+          </div>
+        </div>
+        <p class="caption">Комикс использует визуальные образы, последовательность кадров и текст.</p>
+        <div class="note"><b>Интересный факт.</b> Не каждый комикс посвящён супергероям. Существуют автобиографические, научно-популярные, исторические и даже учебные графические произведения.</div>
+      </section>
+
+      <section id="history">
+        <h2>История создания</h2>
+        <p>Истоки комиксов связаны с древними способами последовательного изображения событий. Люди издавна использовали рисунки, рельефы и иллюстрированные рукописи, чтобы передавать истории и важные сведения. Однако привычный формат комикса сформировался значительно позже — вместе с развитием печати и массовой прессы.</p>
+        <p>В XIX веке художники начали создавать юмористические истории, в которых несколько рисунков объединялись общим сюжетом. Одним из заметных авторов этого периода был швейцарский художник Родольф Тёпфер, которого часто называют одним из основоположников современной комиксной формы.</p>
+        <div class="art history">
+          <div class="art-content">
+            <strong>От газетной полосы<br>к отдельной книге</strong>
+            <span>Как менялся формат комикса</span>
+          </div>
+        </div>
+        <p class="caption">Печатная пресса помогла комиксам стать массовым явлением.</p>
+        <p>В конце XIX и начале XX века юмористические рисунки и короткие истории стали регулярно появляться в газетах. Постепенно возникли постоянные персонажи, приключенческие сюжеты и узнаваемые художественные приёмы. Комиксы начали выходить отдельными изданиями, а их аудитория быстро расширялась.</p>
+        <p>В 1930-е годы особую популярность приобрели истории о героях с необычными способностями. Выход первого номера <i>Action Comics</i> в 1938 году, где впервые появился Супермен, стал важной вехой в истории американских супергеройских комиксов. Этот период позднее получил название Золотого века.</p>
+        <p>В последующие десятилетия жанр продолжал развиваться: появлялись новые издательства, авторы, художественные стили и направления. Комиксы стали частью международной культуры, а графические романы получили признание как самостоятельная литературно-художественная форма.</p>
+      </section>
+
+      <section id="culture">
+        <h2>Комиксы и современная культура</h2>
+        <p>Сегодня комиксы влияют не только на литературу и иллюстрацию, но и на кино, анимацию, видеоигры и дизайн. Многие известные фильмы и сериалы основаны на графических историях, а персонажи комиксов стали узнаваемыми далеко за пределами своих первоначальных изданий.</p>
+        <p>Существует множество традиций и школ комикса. Американские супергеройские серии, японская манга, европейские альбомы и независимые графические романы отличаются форматом, стилем повествования и тематикой. Каждое направление отражает особенности культуры, в которой оно появилось.</p>
+        <div class="art culture">
+          <div class="art-content">
+            <strong>Истории без границ</strong>
+            <span>Комиксы в кино, книгах и искусстве</span>
+          </div>
+        </div>
+        <p class="caption">Комиксная эстетика стала частью современной визуальной культуры.</p>
+        <p>Популярность комиксов объясняется их доступностью и разнообразием. Визуальный рассказ может заинтересовать читателя любого возраста, а сочетание изображения и текста позволяет говорить как о фантастических приключениях, так и о серьёзных общественных вопросах.</p>
+        <p>Комиксы продолжают меняться вместе с технологиями: бумажные издания соседствуют с цифровыми платформами, вертикальными веб-комиксами и интерактивными форматами. При этом главная идея остаётся прежней — рассказывать истории при помощи изображений.</p>
+      </section>
+    </main>
+
+    <footer>
+      <div>Информационный сайт «Комиксы»</div>
+      <div>Учебный проект · Материалы представлены в ознакомительных целях</div>
+      <div><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">Вернуться наверх</a></div>
+    </footer>
+  </div>
+</body>
+</html>
